@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Game Lodge Inventory</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">
+                    <i class="bi bi-tree"></i> Game Lodge Inventory
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="bi bi-house-door-fill me-1"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="add-product.html">
+                                <i class="bi bi-plus-square-fill me-1"></i>Add Product
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="purchases.html">
+                                <i class="bi bi-cart-plus-fill me-1"></i>Purchases
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="sales.html">
+                                <i class="bi bi-bag-check-fill me-1"></i>Sales
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-inventory.html">
+                                <i class="bi bi-graph-up-arrow me-1"></i>View Inventory
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="login.html">
+                                <i class="bi bi-key me-1"></i>Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="register.html">
+                                <i class="bi bi-person-plus-fill me-1"></i>Register
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-4" role="main">
+        <section class="mb-4">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h1 class="display-6 mb-0">Register New Product</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <div class="row justify-content-center g-4">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <form>
+                                <div class="mb-4">
+                                    <h5 class="text-success mb-3">Basic Details</h5>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="sku" class="form-label fw-semibold">Product Code</label>
+                                            <input type="text" class="form-control form-control-lg" id="sku" name="sku" placeholder="exp. ALC001" required>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="product_name" class="form-label fw-semibold">Product Name</label>
+                                            <input type="text" class="form-control form-control-lg" id="product_name" name="product_name" placeholder="Insert Product Name" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="text-success mb-3">Classification</h5>
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label for="category_id" class="form-label fw-semibold">Category</label>
+                                            <select class="form-select form-select-lg" id="category_id" name="category_id" required>
+                                                <option value="" selected>Choose category</option>
+                                                <option value="1">Beverages - Alcoholic</option>
+                                                <option value="2">Beverages - Non-Alcoholic</option>
+                                                <option value="3">Food - Fresh Produce</option>
+                                                <option value="4">Food - Meat & Protein</option>
+                                                <option value="5">Food - Dairy</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="supplier_id" class="form-label fw-semibold">Supplier</label>
+                                            <select class="form-select form-select-lg" id="supplier_id" name="supplier_id" required>
+                                                <option value="" selected>Choose supplier</option>
+                                                <option value="1">Bidfood SA</option>
+                                                <option value="2">Makro</option>
+                                                <option value="3">Meat Deli</option>
+                                                <option value="4">Ultraliquor</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="text-success mb-3">Pricing & Stock</h5>
+                                    <div class="row g-3">
+                                        <div class="col-md-4">
+                                            <label for="price" class="form-label fw-semibold">Unit Price</label>
+                                            <div class="input-group input-group-lg">
+                                                <span class="input-group-text">R</span>
+                                                <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" placeholder="0.00" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="stock_quantity" class="form-label fw-semibold">Quantity</label>
+                                            <input type="number" class="form-control form-control-lg" id="stock_quantity" name="stock_quantity" min="0" placeholder="0" required>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <label for="min_stock_level" class="form-label fw-semibold">Min Stock Level</label>
+                                            <input type="number" class="form-control form-control-lg" id="min_stock_level" name="min_stock_level" min="0" placeholder="0" required>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-4">
+                                    <h5 class="text-success mb-3">Additional Information</h5>
+                                    <div class="row g-3">
+                                        <div class="col-md-12">
+                                            <label for="max_stock_level" class="form-label fw-semibold">Maximum Stock Capacity</label>
+                                            <input type="number" class="form-control form-control-lg" id="max_stock_level" name="max_stock_level" min="0" placeholder="Optional">
+                                            <div class="form-text">Leave empty if no maximum limit applies</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="border-top pt-4 mt-4">
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <button type="submit" class="btn btn-success btn-lg px-4">
+                                            <i class="bi bi-check2-circle me-2"></i>Save Product
+                                        </button>
+                                        <a href="index.html" class="btn btn-outline-dark btn-lg px-4">
+                                            <i class="bi bi-x-circle me-2"></i>Cancel
+                                        </a>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-5 py-3 bg-white border-top">
+        <div class="container">
+            <hr class="my-3">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="text-muted small mb-2">&copy; 2025 Game Lodge Inventory. All rights reserved.</p>
+                    <p class="mb-0">
+                        <a href="#" class="text-decoration-none">Privacy Policy</a> | 
+                        <a href="#" class="text-decoration-none">Terms of Service</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
