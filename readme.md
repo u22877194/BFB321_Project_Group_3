@@ -207,4 +207,20 @@ This is currently a frontend prototype. Future development may include:
 - Advanced reporting and analytics
 - Mobile responsive improvements
 - Barcode scanning functionality
+<<<<<<< HEAD
 - Multi-location inventory tracking
+=======
+- Multi-location inventory tracking
+
+## Notes
+
+Note: This is currently a static HTML application. For production use, backend functionality will need to be added for database connectivity and form processing.
+
+## License
+
+Student Project - All rights reserved © 2025 Game Lodge Inventory System
+
+---
+
+For questions or support, please contact the development team.
+>>>>>>> 19a6d13403e4981b9d918520d7ce29c109482687
