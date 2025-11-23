@@ -1,6 +1,34 @@
 # Game Lodge Inventory Management System
 
-A web-based inventory management system designed specifically for game lodges to track beverages, food products, and supplies. Built with HTML, Bootstrap, and SQLite.
+## Team Information
+
+| Name | Student ID | Role |
+|------|-----------|------|
+| Van Wyk Grotius | u22877194 | Backend Developer & Database, Frontend Developer, API Integration |
+| Martin Smit | u22522281 | Backend Developer & Database, Frontend Developer, API Integration |
+
+
+## Task Allocation
+
+### Van Wyk Grotius
+- Database design and setup
+- Flask backend development
+- REST API endpoints implementation
+- Database integration
+- JavaScript integration
+- API testing
+
+### Martin Smit
+- HTML/CSS frontend design
+- User interface development
+- Bootstrap styling
+- Page layouts
+- Frontend-backend connection
+- Documentation
+
+## Project Overview
+
+A web-based inventory management system designed for game lodges to track beverages, food products, and supplies.
 
 ## Features
 
@@ -12,19 +40,12 @@ A web-based inventory management system designed specifically for game lodges to
 - **Inventory Reports**: View comprehensive reports and analytics
 - **Category Management**: Organize products by type (Alcoholic Beverages, Non-Alcoholic Beverages, Fresh Produce, Meat & Protein, Dairy)
 
-## Database Setup
+## Technologies Used
 
-### Using SQLite Command Line
-
-1. Open command prompt/terminal in the project directory
-2. Navigate to your project folder:
-```bash
-   cd "C:\Users\User\Documents\BFB 321\BFB 321 Project"
-```
-3. Create the database:
-```bash
-   .\sqlite\sqlite3.exe inventory.db < inventory.sql
-```
+- **Backend:** Flask (Python)
+- **Database:** SQLite
+- **Frontend:** HTML, CSS, Bootstrap 5
+- **JavaScript:** Vanilla JS for dynamic updates
 
 ## Database Schema
 
@@ -115,42 +136,65 @@ The database includes sample data for testing:
 - **5 Sales Orders**: Sample outgoing stock transactions
 - **10 Stock Updates**: Complete transaction history
 
+## REST API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/products` | Get all products |
+| GET | `/api/products/<id>` | Get single product |
+| POST | `/api/products` | Create new product |
+| PUT | `/api/products/<id>` | Update product |
+| DELETE | `/api/products/<id>` | Delete product |
+| GET | `/api/sales` | Get all sales |
+| POST | `/api/sales` | Create new sale |
+| GET | `/api/stats` | Get dashboard statistics |
+| GET | `/api/categories` | Get all categories |
+| GET | `/api/suppliers` | Get all suppliers |
+
 ## File Structure
 ```
 BFB 321 Project/
-├── pages/
-│   ├── index.html              # Main dashboard
-│   ├── add-product.html        # Add new products
-│   ├── purchases.html          # Record purchases
-│   ├── sales.html              # Record sales
-│   ├── view-inventory.html     # View all inventory
-│   ├── login.html              # User login
-│   └── register.html           # User registration
-├── sqlite/
-│   └── sqlite3.exe             # SQLite executable
-├── inventory.sql               # Database schema and sample data
-├── inventory.db                # SQLite database (created after running setup)
-└── README.md                   # This file
+├── pages/              # HTML templates
+│   ├── index.html
+│   ├── add-product.html
+│   ├── sales.html
+│   ├── view-inventory.html
+│   ├── login.html
+│   └── register.html
+├── static/             # Static files
+│   └── js/
+│       └── dashboard.js
+├── sqlite/             # SQLite executable
+├── app.py              # Flask application
+├── inventory.db        # Database file
+├── inventory.sql       # Database schema
+└── README.md           # Readme file
 ```
 
-## Usage
+## Installation & Setup
 
-1. Initialize the database using the SQLite command line method above
-2. Open `pages/index.html` in your web browser
-3. Navigate through the different pages:
-   - **Dashboard**: View inventory statistics and recent transactions
-   - **Add Product**: Register new products to inventory
-   - **Purchases**: Record stock purchased from suppliers
-   - **Sales**: Record product sales
-   - **View Inventory**: Browse complete inventory list
+1. Clone the repository
+```bash
+git clone [YOUR_REPO_URL]
+cd "BFB 321 Project"
+```
 
-## Technologies Used
+2. Install dependencies
+```bash
+pip install flask
+```
 
-- **HTML5**: Structure and semantic markup
-- **Bootstrap 5.3.8**: Responsive UI framework and styling
-- **Bootstrap Icons**: Icon library for visual elements
-- **SQLite**: Lightweight database for data persistence
-- **South African Rand (R)**: Currency for pricing
+3. Initialize database
+```bash
+.\sqlite\sqlite3.exe inventory.db < inventory.sql
+```
+
+4. Run the application
+```bash
+python app.py
+```
+
+5. Open browser to: `http://127.0.0.1:5000`
 
 ## Product Categories
 
@@ -162,26 +206,15 @@ The system supports the following product categories:
 4. **Food - Meat & Protein**: Fresh and frozen meats, poultry, fish, and eggs
 5. **Food - Dairy**: Milk, cheese, butter, yogurt, and cream
 
-## Key Features
+## Features
 
-### Dashboard
-- Display total products, stock alerts, total sales, and inventory value
-- Show recent inventory transactions
-- Quick action buttons for common tasks
-
-### Product Management
-- Unique SKU codes for each product
-- Categorization by product type
-- Supplier assignment
-- Pricing in South African Rand
-- Stock quantity tracking
-- Minimum and maximum stock level alerts
-
-### Stock Control
-- Purchase order tracking
-- Sales order recording
-- Real-time stock level updates
-- Historical transaction records
+- Dashboard with real-time statistics
+- Add new products to inventory
+- Record sales transactions
+- View complete inventory
+- Track low stock alerts
+- Supplier management
+- Category organization
 
 ## Browser Compatibility
 
@@ -191,36 +224,11 @@ The application works with all modern browsers that support HTML5 and CSS3, incl
 - Microsoft Edge 90+
 - Safari 14+
 
-## Project Information
-
-- **Course**: BFB 321
-- **Year**: 2025
-- **Focus**: Game Lodge Inventory Management
-- **Region**: South Africa
-
 ## Future Enhancements
 
-This is currently a frontend prototype. Future development may include:
-- Backend integration with Python Flask
-- Database connectivity for real-time updates
-- User authentication and authorization
-- Advanced reporting and analytics
-- Mobile responsive improvements
-- Barcode scanning functionality
-<<<<<<< HEAD
-- Multi-location inventory tracking
-=======
-- Multi-location inventory tracking
-
-## Notes
-
-Note: This is currently a static HTML application. For production use, backend functionality will need to be added for database connectivity and form processing.
-
-## License
-
-Student Project - All rights reserved © 2025 Game Lodge Inventory System
-
----
-
-For questions or support, please contact the development team.
->>>>>>> 19a6d13403e4981b9d918520d7ce29c109482687
+- User authentication
+- Advanced reporting
+- Export to Excel
+- Email notifications for low stock
+- Barcode scanning
+- Mobile app integration
