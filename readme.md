@@ -36,8 +36,6 @@ A web-based inventory management system designed for game lodges to track bevera
 - **Product Management**: Add and register new products with detailed information
 - **Supplier Tracking**: Manage supplier information and product sources
 - **Purchase Orders**: Record incoming stock from suppliers
-- **Sales Tracking**: Monitor product sales and outgoing inventory
-- **Inventory Reports**: View comprehensive reports and analytics
 - **Category Management**: Organize products by type (Alcoholic Beverages, Non-Alcoholic Beverages, Fresh Produce, Meat & Protein, Dairy)
 
 ## Technologies Used
@@ -173,28 +171,17 @@ BFB 321 Project/
 
 ## Installation & Setup
 
-1. Clone the repository
-```bash
-git clone [YOUR_REPO_URL]
-cd "BFB 321 Project"
-```
-
-2. Install dependencies
-```bash
-pip install flask
-```
-
-3. Initialize database
+1. Initialize database
 ```bash
 .\sqlite\sqlite3.exe inventory.db < inventory.sql
 ```
 
-4. Run the application
+2. Run the application
 ```bash
 python app.py
 ```
 
-5. Open browser to: `http://127.0.0.1:5000`
+3. Open browser to: `http://127.0.0.1:5000`
 
 ## Product Categories
 
@@ -205,16 +192,6 @@ The system supports the following product categories:
 3. **Food - Fresh Produce**: Fresh fruits, vegetables, and herbs
 4. **Food - Meat & Protein**: Fresh and frozen meats, poultry, fish, and eggs
 5. **Food - Dairy**: Milk, cheese, butter, yogurt, and cream
-
-## Features
-
-- Dashboard with real-time statistics
-- Add new products to inventory
-- Record sales transactions
-- View complete inventory
-- Track low stock alerts
-- Supplier management
-- Category organization
 
 ## Browser Compatibility
 
