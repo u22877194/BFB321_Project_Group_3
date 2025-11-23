@@ -11,7 +11,7 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
             <div class="container">
-                <a class="navbar-brand fw-bold" href="index.html">
+                <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
                     <i class="bi bi-tree"></i> Game Lodge Inventory
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -20,39 +20,39 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">
+                            <a class="nav-link" href="{{ url_for('index') }}">
                                 <i class="bi bi-house-door-fill me-1"></i>Dashboard
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="add-product.html">
+                            <a class="nav-link active" href="{{ url_for('add_product') }}">
                                 <i class="bi bi-plus-square-fill me-1"></i>Add Product
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="purchases.html">
+                            <a class="nav-link" href="{{ url_for('purchases') }}">
                                 <i class="bi bi-cart-plus-fill me-1"></i>Purchases
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="sales.html">
+                            <a class="nav-link" href="{{ url_for('sales') }}">
                                 <i class="bi bi-bag-check-fill me-1"></i>Sales
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="view-inventory.html">
+                            <a class="nav-link" href="{{ url_for('view_inventory') }}">
                                 <i class="bi bi-graph-up-arrow me-1"></i>View Inventory
                             </a>
                         </li>
                     </ul>
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="login.html">
+                            <a class="nav-link" href="{{ url_for('login') }}">
                                 <i class="bi bi-key me-1"></i>Login
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="register.html">
+                            <a class="nav-link" href="{{ url_for('register') }}">
                                 <i class="bi bi-person-plus-fill me-1"></i>Register
                             </a>
                         </li>
@@ -63,6 +63,17 @@
     </header>
 
     <main class="container py-4" role="main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
         <section class="mb-4">
             <div class="row justify-content-center">
                 <div class="col-12 text-center">
@@ -76,7 +87,7 @@
                 <div class="col-lg-8">
                     <div class="card border-0 shadow-sm">
                         <div class="card-body p-4">
-                            <form>
+                            <form method="POST" action="{{ url_for('add_product') }}">
                                 <div class="mb-4">
                                     <h5 class="text-success mb-3">Basic Details</h5>
                                     <div class="row g-3">
@@ -98,21 +109,18 @@
                                             <label for="category_id" class="form-label fw-semibold">Category</label>
                                             <select class="form-select form-select-lg" id="category_id" name="category_id" required>
                                                 <option value="" selected>Choose category</option>
-                                                <option value="1">Beverages - Alcoholic</option>
-                                                <option value="2">Beverages - Non-Alcoholic</option>
-                                                <option value="3">Food - Fresh Produce</option>
-                                                <option value="4">Food - Meat & Protein</option>
-                                                <option value="5">Food - Dairy</option>
+                                                {% for category in categories %}
+                                                <option value="{{ category.category_id }}">{{ category.category_name }}</option>
+                                                {% endfor %}
                                             </select>
                                         </div>
                                         <div class="col-md-6">
                                             <label for="supplier_id" class="form-label fw-semibold">Supplier</label>
                                             <select class="form-select form-select-lg" id="supplier_id" name="supplier_id" required>
                                                 <option value="" selected>Choose supplier</option>
-                                                <option value="1">Bidfood SA</option>
-                                                <option value="2">Makro</option>
-                                                <option value="3">Meat Deli</option>
-                                                <option value="4">Ultraliquor</option>
+                                                {% for supplier in suppliers %}
+                                                <option value="{{ supplier.supplier_id }}">{{ supplier.name }}</option>
+                                                {% endfor %}
                                             </select>
                                         </div>
                                     </div>
@@ -155,7 +163,7 @@
                                         <button type="submit" class="btn btn-success btn-lg px-4">
                                             <i class="bi bi-check2-circle me-2"></i>Save Product
                                         </button>
-                                        <a href="index.html" class="btn btn-outline-dark btn-lg px-4">
+                                        <a href="{{ url_for('index') }}" class="btn btn-outline-dark btn-lg px-4">
                                             <i class="bi bi-x-circle me-2"></i>Cancel
                                         </a>
                                     </div>

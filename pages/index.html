@@ -11,7 +11,7 @@
     <header>
         <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
             <div class="container">
-                <a class="navbar-brand fw-bold" href="index.html">
+                <a class="navbar-brand fw-bold" href="{{ url_for('index') }}">
                     <i class="bi bi-tree"></i> Game Lodge Inventory
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
@@ -20,39 +20,39 @@
                 <div class="collapse navbar-collapse" id="mainNav">
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link active" href="index.html">
+                            <a class="nav-link active" href="{{ url_for('index') }}">
                                 <i class="bi bi-house-door-fill me-1"></i>Dashboard
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="add-product.html">
+                            <a class="nav-link" href="{{ url_for('add_product') }}">
                                 <i class="bi bi-plus-square-fill me-1"></i>Add Product
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="purchases.html">
+                            <a class="nav-link" href="{{ url_for('purchases') }}">
                                 <i class="bi bi-cart-plus-fill me-1"></i>Purchases
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="sales.html">
+                            <a class="nav-link" href="{{ url_for('sales') }}">
                                 <i class="bi bi-bag-check-fill me-1"></i>Sales
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="view-inventory.html">
+                            <a class="nav-link" href="{{ url_for('view_inventory') }}">
                                 <i class="bi bi-graph-up-arrow me-1"></i>View Inventory
                             </a>
                         </li>
                     </ul>
                     <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link" href="{{url_for('login')}}">
+                            <a class="nav-link" href="{{ url_for('login') }}">
                                 <i class="bi bi-key me-1"></i>Login
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="{{url_for('register')}}">
+                            <a class="nav-link" href="{{ url_for('register') }}">
                                 <i class="bi bi-person-plus-fill me-1"></i>Register
                             </a>
                         </li>
@@ -79,7 +79,7 @@
                             <div class="row align-items-center">
                                 <div class="col">
                                     <p class="text-muted mb-1 small">Total Products</p>
-                                    <h3 class="mb-0" id="totalProducts">0</h3>
+                                    <h3 class="mb-0" id="totalProducts">{{ total_products }}</h3>
                                 </div>
                                 <div class="col-auto">
                                     <i class="bi bi-boxes fs-1 text-success"></i>
@@ -95,7 +95,7 @@
                             <div class="row align-items-center">
                                 <div class="col">
                                     <p class="text-muted mb-1 small">Stock Alerts</p>
-                                    <h3 class="mb-0 text-danger" id="lowStock">0</h3>
+                                    <h3 class="mb-0 text-danger" id="lowStock">{{ low_stock }}</h3>
                                 </div>
                                 <div class="col-auto">
                                     <i class="bi bi-exclamation-triangle fs-1 text-danger"></i>
@@ -111,7 +111,7 @@
                             <div class="row align-items-center">
                                 <div class="col">
                                     <p class="text-muted mb-1 small">Total Sales</p>
-                                    <h3 class="mb-0" id="totalSales">0</h3>
+                                    <h3 class="mb-0" id="totalSales">{{ total_sales }}</h3>
                                 </div>
                                 <div class="col-auto">
                                     <i class="bi bi-graph-up fs-1 text-info"></i>
@@ -127,7 +127,7 @@
                             <div class="row align-items-center">
                                 <div class="col">
                                     <p class="text-muted mb-1 small">Total Value</p>
-                                    <h3 class="mb-0 text-primary" id="totalValue">R 0.00</h3>
+                                    <h3 class="mb-0 text-primary" id="totalValue">R {{ "%.2f"|format(total_value) }}</h3>
                                 </div>
                                 <div class="col-auto">
                                     <i class="bi bi-cash-stack fs-1 text-primary"></i>
@@ -147,7 +147,7 @@
             </div>
             <div class="row g-3">
                 <div class="col-lg-3 col-md-6">
-                    <a href="add-product.html" class="text-decoration-none">
+                    <a href="{{ url_for('add_product') }}" class="text-decoration-none">
                         <div class="card border-success h-100 shadow-sm">
                             <div class="card-body text-center py-4">
                                 <i class="bi bi-plus-square-fill text-success fs-1 mb-3 d-block"></i>
@@ -159,7 +159,7 @@
                 </div>
                 
                 <div class="col-lg-3 col-md-6">
-                    <a href="purchases.html" class="text-decoration-none">
+                    <a href="{{ url_for('purchases') }}" class="text-decoration-none">
                         <div class="card border-primary h-100 shadow-sm">
                             <div class="card-body text-center py-4">
                                 <i class="bi bi-cart-plus-fill text-primary fs-1 mb-3 d-block"></i>
@@ -171,7 +171,7 @@
                 </div>
                 
                 <div class="col-lg-3 col-md-6">
-                    <a href="sales.html" class="text-decoration-none">
+                    <a href="{{ url_for('sales') }}" class="text-decoration-none">
                         <div class="card border-warning h-100 shadow-sm">
                             <div class="card-body text-center py-4">
                                 <i class="bi bi-bag-check-fill text-warning fs-1 mb-3 d-block"></i>
@@ -183,7 +183,7 @@
                 </div>
                 
                 <div class="col-lg-3 col-md-6">
-                    <a href="view-inventory.html" class="text-decoration-none">
+                    <a href="{{ url_for('view_inventory') }}" class="text-decoration-none">
                         <div class="card border-info h-100 shadow-sm">
                             <div class="card-body text-center py-4">
                                 <i class="bi bi-graph-up-arrow text-info fs-1 mb-3 d-block"></i>
